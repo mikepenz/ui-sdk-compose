@@ -35,6 +35,7 @@ private val HANDSHAKE_TIMEOUT = 10.seconds
 
 /** Connections that have proved they hold the token. */
 private const val MAX_APPS = 32
+private const val ACCEPT_STOP_MILLIS = 1_000L
 
 /** Connections that have not, yet. They do not count against [MAX_APPS]. */
 internal const val MAX_PENDING_CONNECTIONS: Int = 16
@@ -130,6 +131,7 @@ internal class AgentHub(
     }.apply { removeOnCancelPolicy = true }
     private val logged: MutableSet<String> = ConcurrentHashMap.newKeySet()
     private var server: ServerSocket? = null
+    private var acceptor: Thread? = null
 
     /**
      * Why a connection did not become an app, to explain an empty list. The agent reads it, so it is made of fixed texts:
@@ -163,7 +165,7 @@ internal class AgentHub(
             return "Cannot write the token file (${e.message}). Fix it, or start the host with --token-file."
         }
         server = socket
-        thread(name = "ui-sdk-agent-accept", isDaemon = true) { accept(socket) }
+        acceptor = thread(name = "ui-sdk-agent-accept", isDaemon = true) { accept(socket) }
         log("listening on 127.0.0.1:${socket.localPort}")
         return null
     }
@@ -314,7 +316,12 @@ internal class AgentHub(
     }
 
     override fun close() {
-        synchronized(this) { server?.close() }
+        val accepting = synchronized(this) {
+            server?.close()
+            acceptor
+        }
+        // Linux frees the port only once the blocked accept() has returned: a new host cannot bind it before that.
+        accepting?.join(ACCEPT_STOP_MILLIS)
         sockets.forEach { it.close() }
         val _ = deadlines.shutdownNow()
     }
