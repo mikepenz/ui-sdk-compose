@@ -1,0 +1,67 @@
+# OS
+.DS_Store
+Thumbs.db
+._*
+
+# Gradle / Kotlin
+.gradle/
+.kotlin/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+local.properties
+*.hprof
+hs_err_pid*
+replay_pid*
+kotlin-js-store/
+
+# Android
+*.apk
+*.aab
+.cxx/
+.externalNativeBuild/
+captures/
+output.json
+
+# iOS / Xcode
+xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+Pods/
+
+# Web / wasm tooling
+node_modules/
+npm-debug.log*
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.fleet/
+.vscode/
+.project
+.classpath
+.settings/
+
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+*~
+
+# Secrets
+.env
+.env.*
+*.keystore
+*.jks
+*.p12
+*.pem
+
+# Claude Code / agent session files (project skills under .claude/skills stay tracked)
+.claude/settings.local.json
+.claude/worktrees/
+.remember/
+CLAUDE.local.md
+
+# Generated documentation site
+site/dist/

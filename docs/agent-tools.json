@@ -1,0 +1,115 @@
+{
+  "tools": [
+    {
+      "name": "ui_act",
+      "description": "Run steps in order, stopping at the first failure. Replies with changes only. Names work without a snapshot, also in closed tabs and sections.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "on": {
+                  "type": "string",
+                  "description": "Ref (e7) or name (\"Save\", \"Dialog > Save\")"
+                },
+                "do": {
+                  "type": "string",
+                  "enum": [
+                    "click",
+                    "set",
+                    "toggle",
+                    "open",
+                    "close",
+                    "run",
+                    "expect"
+                  ]
+                },
+                "value": {
+                  "description": "For set; opens what it must. For expect, what it must hold now. For run, the arguments in order"
+                },
+                "action": {
+                  "type": "string",
+                  "description": "For run only: a name from a line's run=[...]"
+                }
+              },
+              "required": [
+                "on",
+                "do"
+              ]
+            }
+          },
+          "app": {
+            "type": "string",
+            "description": "App name or platform, when several are connected. Default: newest"
+          }
+        },
+        "required": [
+          "steps"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "ui_snapshot",
+      "description": "Current screen, one line per component: ref, kind, name, value, state.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "within": {
+            "type": "string",
+            "description": "Ref or name to limit to"
+          },
+          "app": {
+            "type": "string",
+            "description": "App name or platform, when several are connected. Default: newest"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "ui_query",
+      "description": "Find components and list options a snapshot left out. closed:true also reads closed tabs, sections and pages.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "within": {
+            "type": "string",
+            "description": "Ref or name"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "from": {
+            "type": "integer",
+            "description": "Skip this many matches"
+          },
+          "closed": {
+            "type": "boolean"
+          },
+          "app": {
+            "type": "string",
+            "description": "App name or platform, when several are connected. Default: newest"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<figure class="viz" data-viz="roving">
+<div class="viz-stage">
+<button type="button" class="sentinel">Before</button>
+<div class="toolbar" role="toolbar" aria-label="Formatting (demo of roving focus)">
+<button type="button" class="item" tabindex="0">Bold</button><button type="button" class="item" tabindex="-1">Italic</button><button type="button" class="item" tabindex="-1">Underline</button><button type="button" class="item" tabindex="-1">Link</button>
+</div>
+<button type="button" class="sentinel">After</button>
+</div>
+<div class="viz-controls"><span>Press on your keyboard, or here:</span>
+<button type="button" class="cap" data-key="ArrowLeft">←</button><button type="button" class="cap" data-key="ArrowRight">→</button><button type="button" class="cap" data-key="Home">Home</button><button type="button" class="cap" data-key="End">End</button>
+<label><input type="checkbox" data-loop checked> loop</label></div>
+<p class="viz-log" aria-live="polite">One Tab stop: the item marked <code>tab stop</code>. Tab into the toolbar, then use the arrows.</p>
+<figcaption>Roving focus: the group is one Tab stop, arrows move real focus. <code>Toolbar</code> loops by default; <code>rememberRovingFocus</code> has <code>loop = false</code>.</figcaption>
+</figure>

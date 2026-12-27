@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live demo · ui-sdk-compose</title>
+<meta name="description" content="The ui-sdk-compose sample app, running in your browser with Compose Multiplatform for Web.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="modulepreload" href="./skiko.mjs">
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #f6f5f2; color: #1b1a17; font: 14px/1.5 system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; height: 100dvh; }
+  header { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; padding: 6px 14px; border-bottom: 1px solid #d9d5cc; background: #fff; }
+  header a { color: #2f5d50; font-weight: 600; text-decoration: none; }
+  header span { color: #6b675e; }
+  @media (max-width: 720px) { header span { display: none; } }
+  .stage { position: relative; flex: 1; min-height: 0; }
+  #app { position: absolute; inset: 0; }
+  .overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; background: #f6f5f2; }
+  .overlay p { margin: 0; max-width: 36em; }
+  .spinner { width: 28px; height: 28px; border: 3px solid #d9d5cc; border-top-color: #2f5d50; border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+</style>
+</head>
+<body>
+<header>
+  <a href="../">← Documentation</a>
+  <span>Sample app on Compose for Web. Cmd+K or Ctrl+K opens the command palette.</span>
+</header>
+<div class="stage">
+  <div id="app"></div>
+  <div class="overlay" id="loading" role="status">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Loading the demo…</p>
+  </div>
+  <div class="overlay" id="error" role="alert" hidden>
+    <p><strong>The demo could not start.</strong></p>
+    <p id="error-text"></p>
+    <p><a href="../">Back to the documentation</a></p>
+  </div>
+</div>
+<noscript><p style="padding: 24px">The demo needs JavaScript and WebAssembly.</p></noscript>
+<script type="module">
+  const loading = document.getElementById("loading");
+  // The documentation embeds the demo with `?embed=1`, where the header would only repeat the page around it.
+  if (new URLSearchParams(location.search).has("embed")) document.querySelector("header").hidden = true;
+  const fail = (text) => {
+    loading.hidden = true;
+    document.getElementById("error-text").textContent = text;
+    document.getElementById("error").hidden = false;
+  };
+  // A module holding one WasmGC struct type: only engines with garbage collection accept it.
+  // Compose puts its canvas behind a shadow root. Once it is there the app is on screen; focusing it lets the keyboard
+  // shortcuts work without a click first.
+  const findCanvas = (node) => {
+    for (const child of node.children) {
+      const found = child.tagName === "CANVAS" ? child : findCanvas(child.shadowRoot ?? child) ?? (child.shadowRoot && findCanvas(child));
+      if (found) return found;
+    }
+    return null;
+  };
+  const ready = (framesLeft) => {
+    const canvas = findCanvas(document.getElementById("app"));
+    if (!canvas && framesLeft > 0) return requestAnimationFrame(() => ready(framesLeft - 1));
+    loading.hidden = true;
+    canvas?.focus({ preventScroll: true });
+  };
+  const wasmGc = typeof WebAssembly === "object" &&
+    WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 95, 1, 120, 0]));
+  if (!wasmGc) {
+    fail("This browser does not support WebAssembly garbage collection (WasmGC). Use a current version of Chrome, Edge, Firefox or Safari.");
+  } else {
+    try {
+      await import("./demo.mjs");
+      requestAnimationFrame(() => ready(600));
+    } catch (e) {
+      console.error(e);
+      fail("Loading failed (" + e.message + "). A current version of Chrome, Edge, Firefox or Safari is required, and the page must be served over HTTP, not opened as a file.");
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<div class="doc-layout">
+  <aside class="sidebar" data-sidebar aria-label="{{section_title}} navigation">
+    <div class="sidebar-inner">
+{{sidebar}}
+    </div>
+  </aside>
+  <main id="main" class="doc-main">
+    <article class="prose">
+      <p class="eyebrow">{{eyebrow}}</p>
+      <h1 class="page-title">{{page_title}}</h1>
+      <p class="lead">{{page_description}}</p>
+      <ul class="page-actions">{{meta_links}}</ul>
+      <div class="content" data-content>
+{{content}}
+      </div>
+    </article>
+{{pager}}
+  </main>
+  <aside class="toc-col">{{toc}}</aside>
+</div>
+<div class="scrim" data-scrim hidden></div>

@@ -1,0 +1,15 @@
+<figure class="viz" data-viz="selection">
+<div class="viz-stage"><ul class="list" role="listbox" aria-multiselectable="true" aria-label="Fruit (demo of selection)">
+<li role="option" tabindex="0">Apple</li><li role="option" tabindex="-1">Banana</li><li role="option" tabindex="-1">Cherry</li><li role="option" tabindex="-1">Date</li><li role="option" tabindex="-1">Elderberry</li><li role="option" tabindex="-1">Fig</li>
+</ul></div>
+<dl class="rules">
+<div data-rule="click"><dt>Click</dt><dd>only this one</dd></div>
+<div data-rule="primary"><dt><kbd>Ctrl/⌘</kbd> click, touch tap</dt><dd>toggle this one</dd></div>
+<div data-rule="shift"><dt><kbd>Shift</kbd> click or arrows</dt><dd>range from the anchor</dd></div>
+<div data-rule="space"><dt><kbd>Space</kbd></dt><dd>toggle the focused one</dd></div>
+<div data-rule="all"><dt><kbd>Ctrl/⌘</kbd> <kbd>A</kbd></dt><dd>all, or none if all are</dd></div>
+<div data-rule="esc"><dt><kbd>Escape</kbd></dt><dd>clear</dd></div>
+</dl>
+<p class="viz-log" aria-live="polite">Click a row, then Shift-click another.</p>
+<figcaption>The rules of <code>SelectionState</code> (<code>multiple = true</code>). The dot marks the anchor a range starts from.</figcaption>
+</figure>

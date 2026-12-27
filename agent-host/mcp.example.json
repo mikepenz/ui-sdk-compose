@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ui-sdk-agent": {
+      "command": "java",
+      "args": ["-jar", "agent-host/build/libs/ui-sdk-agent-host.jar"]
+    }
+  }
+}

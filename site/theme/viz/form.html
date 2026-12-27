@@ -1,0 +1,14 @@
+<figure class="viz" data-viz="form">
+<div class="viz-stage"><div class="mini-form">
+<label>name <em>required</em><input type="text" data-name="name" autocomplete="off"><small></small></label>
+<label>email <em>Field(validate = FieldRules.email)</em><input type="text" data-name="email" autocomplete="off" value="ada"><small></small></label>
+<div><button type="button" class="btn btn-primary" data-submit>Submit</button> <button type="button" class="btn" data-reset>Reset</button></div></div>
+<ol class="flow-col">
+<li class="node" data-n="submit"><b>submit</b><span>Button, Enter or <code>FormHandle.submit()</code></span></li>
+<li class="node" data-n="check"><b>check</b><span>required values and <code>Field(validate)</code></span></li>
+<li class="node" data-n="invalid"><b><code>onInvalid</code></b><span>first one takes focus, its Field turns invalid</span></li>
+<li class="node own" data-n="data"><b><code>onSubmit(FormData)</code></b><span data-out>values by name</span></li>
+</ol></div>
+<p class="viz-log" aria-live="polite">Press Submit.</p>
+<figcaption><code>submit(validate = false)</code> skips the check.</figcaption>
+</figure>

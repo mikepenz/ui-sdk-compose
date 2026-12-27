@@ -1,0 +1,9 @@
+<figure class="viz" data-viz="one-element">
+<div class="viz-controls" role="group" aria-label="How the part is drawn"><button type="button" data-mode="default" aria-pressed="true">without <code>render</code></button><button type="button" data-mode="render" aria-pressed="false">with <code>render</code></button></div>
+<div class="viz-stage"><div class="boxes" data-mode="default">
+<div class="bx outer"><span class="tag own">your <code>modifier</code>: size, looks, layout</span>
+<div class="bx el"><span class="tag lib">wiring <code>modifier</code>: <code>uiSlot</code>, role, keys, press, focus</span>
+<div class="bx inner own"><span class="tag own"><code>content(state)</code>: your drawing</span></div></div></div></div></div>
+<p class="viz-log" aria-live="polite">One element carries both modifiers: <code>Box(modifier.then(wiring))</code>.</p>
+<figcaption>Solid is the library's, tinted is yours.</figcaption>
+</figure>

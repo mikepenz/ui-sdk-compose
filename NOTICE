@@ -1,0 +1,14 @@
+ui-sdk-compose
+Copyright 2026 Mike Penz
+
+This project is a Kotlin Compose Multiplatform port of ui-sdk (https://ui-sdk.dev),
+by Vercel Labs, licensed under the Apache License, Version 2.0. Component names,
+part names, change reasons and behavior follow the ui-sdk documentation.
+This project is not affiliated with or endorsed by Vercel.
+
+The browser demo of the sample app (sample/src/wasmJsMain/resources, not part of the published libraries) bundles
+unmodified fonts under the SIL Open Font License 1.1, license texts beside them: Noto Color Emoji (Copyright 2022
+Google Inc.), Noto Sans SC (© 2014-2021 Adobe) and NanumGothic (Copyright © 2011 NHN Corporation).
+
+Portions derived from ui-sdk (https://github.com/vercel-labs/ui), Copyright 2026 Vercel, Inc., Apache License 2.0.
+They were translated to Kotlin and modified from ui-sdk source and docs.

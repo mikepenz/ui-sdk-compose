@@ -1,0 +1,11 @@
+<figure class="viz" data-viz="popups">
+<div class="viz-stage stack-stage" tabindex="0" aria-label="Layer stack demo: press Escape or press outside the top layer">
+<button type="button" class="page-btn">A button on the page <b>0</b></button>
+<div class="layer" data-layer="0" hidden><b>1 · Dialog</b><span>modal</span></div>
+<div class="layer" data-layer="1" hidden><b>2 · Popover</b><span>not modal</span></div>
+<div class="layer" data-layer="2" hidden><b>3 · Popover</b><span>not modal</span></div>
+</div>
+<div class="viz-controls"><button type="button" data-open>Open next layer</button><button type="button" data-escape><kbd>Esc</kbd></button><button type="button" data-clear>Reset</button></div>
+<p class="viz-log" aria-live="polite">Open two layers, then press Escape, or press somewhere in the box outside the top layer.</p>
+<figcaption>One shared <code>LayerStack</code>: only the top layer is asked to close. A modal top layer also swallows the outside press; while any layer is modal, the page is inert.</figcaption>
+</figure>

@@ -1,0 +1,13 @@
+<figure class="viz" data-viz="agent">
+<div class="viz-stage"><ol class="agent-row">
+<li class="node" data-n="agent"><b>Agent client</b><span>calls <code>ui_act</code></span></li>
+<li class="link" data-l="mcp"><span>MCP (stdio)</span></li>
+<li class="node lib" data-n="host"><b>ui-sdk-agent-host</b><span>on your computer</span></li>
+<li class="link back" data-l="socket"><span>app dials in · 127.0.0.1:47817</span></li>
+<li class="node own" data-n="app"><b>Your debug app</b><span><code>UiAgent</code> + components</span></li>
+</ol>
+<div class="agent-app"><span>Urgent</span><i class="switch" data-sw aria-hidden="true"><i></i></i></div></div>
+<div class="viz-controls"><button type="button" data-play>Play a call</button><label><input type="checkbox" data-refuse> <code>AgentPolicy</code> refuses the step</label></div>
+<pre class="viz-log" aria-live="polite">ui_act {"steps":[{"on":"Urgent","do":"set","value":true}]}</pre>
+<figcaption>The app connects out to the host; nothing listens in the app. Changes report <code>ChangeSource.Agent</code>, so your callbacks can cancel them.</figcaption>
+</figure>

@@ -1,0 +1,13 @@
+<figure class="viz" data-viz="controlled">
+<div class="viz-controls"><label><input type="checkbox" data-controlled> controlled (<code>checked = …</code>)</label><label><input type="checkbox" data-store checked disabled> your handler stores the value</label><label><input type="checkbox" data-cancel> handler calls <code>details.cancel()</code></label></div>
+<div class="viz-stage flow">
+<button type="button" class="switch" role="switch" aria-checked="false" aria-label="Demo switch"><i></i></button>
+<ol class="flow-row">
+<li class="node" data-n="input"><b>Input</b><span>press or Space</span></li>
+<li class="node own" data-n="callback"><b><code>onCheckedChange</code></b><span>runs first</span></li>
+<li class="node" data-n="cancel"><b>canceled?</b><span>then nothing is written</span></li>
+<li class="node" data-n="write"><b>Write</b><span data-writer>the component's own state</span></li>
+</ol></div>
+<p class="viz-log" aria-live="polite">Press the switch.</p>
+<figcaption>The same order for every stateful component. A controlled component never writes: the UI changes only when you pass the new value back.</figcaption>
+</figure>

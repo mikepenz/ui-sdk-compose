@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="color-scheme" content="light dark">
+{{canonical}}
+{{alt_md}}
+<link rel="icon" type="image/svg+xml" href="{{base}}/assets/favicon.svg">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("uisdk-theme");
+    if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="{{base}}/assets/site.css?v={{css_v}}">
+<link rel="stylesheet" href="{{base}}/assets/viz.css?v={{css_v}}">
+</head>
+<body class="{{body_class}}" data-base="{{base}}">
+<a class="skip" href="#main">Skip to content</a>
+{{> header.html}}
+{{content}}
+{{> footer.html}}
+<script src="{{base}}/assets/site.js?v={{js_v}}" defer></script>
+<script src="{{base}}/assets/viz.js?v={{js_v}}" defer></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- For the agent bridge, which dials the host over loopback; only the debug build has it (docs/AGENT-BRIDGE.md). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+</manifest>
