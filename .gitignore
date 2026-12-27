@@ -65,3 +65,6 @@ CLAUDE.local.md
 
 # Generated documentation site
 site/dist/
+
+# Local, untracked files
+.local/
